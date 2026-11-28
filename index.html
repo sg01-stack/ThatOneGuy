@@ -30,7 +30,27 @@
                 <span class="south">S</span>
                 <span class="west">W</span>
 
-                <div class="compass-needle"></div>
+                <svg class="compass-rose" viewBox="0 0 200 200"
+                aria-hidden="true">
+            <defs> <g id="long-point"><polygon points="100,100 91,100 100,25" fill="#f3d85e" />
+            <polygon points="100,100 109, 100 100,25" fill="#9b7a31"/></g>
+        <g id="short-point"> <polygon points="100,100 96,100 100,53" fill="#0ce5cc"/>
+        <polygon points="100,100 104,100 100,53" fill="#075e59" /></g>
+            </defs> 
+            <circle cx="98" cy="98" r="87" class="rose-outer-ring" />
+            <circle cx="98" cy="98" r="72" class="rose-inner-ring" />
+            <g class="rose-needle"> <use href="#long-point"/>
+                <use href="#long-point" transform="rotate(90 100 100)" />
+                <use href="#long-point" transform="(180 100 100)" />
+                <use href="#long-point" transform="(270 100 100)"/>
+                <use href="#short-point" transform="(45 100 100)" />
+                <use href="#short-point" transform="(135 100 100)" />
+                <use href="#short-point" transform="(225 100 100)" />
+                <use href="#short-point" transform="(315 100 100)" />
+
+                <circle cx="98" cy="98" r="6" class="rose-center" />
+                </g> </svg>
+   
             </div>
         </div>
         </header>

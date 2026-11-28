@@ -156,8 +156,8 @@ button {
 
 
     .compass {
-        width: 100px;
-        height: 100px;
+        width: 130px;
+        height: 130px;
         flex-shrink: 0;
 
     }
@@ -166,71 +166,107 @@ button {
         position: relative;
         width : 100%;
         height: 100%;
-        border: 1px solid rgba(12, 229, 204 , 0.3);
         border-radius: 50%;
-        background: radial-gradient(#18282b, var(--background));
+        background: radial-gradient(circle, #152329 0%, #0b0c12 75%);
+
+        
+        border: 1px solid rgba(12, 229, 204 , 0.46);
+        box-shadow: 0 0 18px rgba(12, 229, 204 , 0.1),
+        inset 0 0 15px rgba(12, 229, 204 , 0.08);
+
+    }
+    .compass-ring::before{
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+
+        background: reapeating-conic-gradient(from 0deg, rgba(12, 229, 204, 0.7) 0deg 0.6deg, transparent 0.6deg 5deg);
+
+        mask-image: radial-gradient(circle, transparent 0 85%, black 87% 92%, transparent 94%);
+
 
     }
 
+    .compass.rose{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+    }
+
+    .rose-outer-ring{
+        fill:none;
+        stroke: rgba(12, 229, 204 , 0.4);
+        stroke_width: 1.5;
+    }
+
+    .rose-inner-ring{
+        fill: none;
+        stroke: rgba(243, 216, 94 , 0.035);
+        stroke-width: 1;
+    }
+
+    .rose-center{ fill:#0b0c12;
+    stroke: #f3d85e;
+stroke-width:2;}
+
     .compass-ring span {
         position: absolute;
+        z-index: 2;
         font-family: 'JetBrains Mono', monospace;
         font-size: 10px;
         color: var(--cyan);
     }
 
     .north {
-        top: 6px;
+        top: 3px;
         left: 50%;
         transform: translateX(-50%);
+        color: var(--yellow);
     }
 
     .south {
-        bottom: 6px;
+        bottom: 3px;
         left: 50%;
         transform: translateX(-50%);
     }
 
     .east {
-        right: 6px;
+        right: 4px;
         top: 50%;
         transform: translateY(-50%);
     }
     .west {
-        left: 6px;
+        left: 4px;
         top: 50%;
         transform: translateY(-50%);
     }
 
-
-    .compass-needle {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 14px;
-        height: 56px;
-    
-    background:linear-gradient( to bottom,
-    var(--yellow) 50%,
-    var(--cyan) 50%);
-
-    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    transform: translate(-50%, -50%);
-
-    animation: compass-spin 12s linear infinite;
-
-}
-
-@keyframes compass-spin{
-    from{
-        transform:translate(-50%,-50%)
-        rotate(0deg);
+    .rose-center{
+        tramsform-origin: center;
+        transform-box:view-box;
+        animation: rose-spin 30s linear infinite;
     }
-    to {
-        transform:translate(-50%,-50%)
-        rotate(360deg);
+
+    @keyframes rose-spin {
+        from{
+            transform: rotate(0deg);
+
+        }
+
+        to{
+            transform: rotate(360deg);
+        }
     }
-}
+    @media(prefers-reduced-motion: reduce)
+    {
+        .rose-rotor{
+            animation:none;
+        }
+    }
+
 
 #start-button{
     display: flex;
