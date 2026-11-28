@@ -55,7 +55,7 @@
 body{
     background: var(--background);
     color: var(--text-primary);
-    font-family:'Space-Grotesk';
+    font-family:'VelthovenBlackRegular-xReoV', sans-serif;
     min-height: 100vh;
     isolation: isolate;
 }
@@ -181,14 +181,14 @@ button {
         inset: 5px;
         border-radius: 50%;
 
-        background: reapeating-conic-gradient(from 0deg, rgba(12, 229, 204, 0.7) 0deg 0.6deg, transparent 0.6deg 5deg);
+        background: repeating-conic-gradient(from 0deg, rgba(12, 229, 204, 0.7) 0deg 0.6deg, transparent 0.6deg 5deg);
 
         mask-image: radial-gradient(circle, transparent 0 85%, black 87% 92%, transparent 94%);
 
 
     }
 
-    .compass.rose{
+    .compass-rose{
         position: absolute;
         inset: 0;
         width: 100%;
@@ -199,7 +199,7 @@ button {
     .rose-outer-ring{
         fill:none;
         stroke: rgba(12, 229, 204 , 0.4);
-        stroke_width: 1.5;
+        stroke-width: 1.5;
     }
 
     .rose-inner-ring{
@@ -212,45 +212,55 @@ button {
     stroke: #f3d85e;
 stroke-width:2;}
 
-    .compass-ring span {
-        position: absolute;
-        z-index: 2;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 10px;
+    .rose-gold,.rose-cyan {
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+    }
+
+    .rose-gold{
+        animation: gold-spin 30s linear infinite;
+    }
+    .rose-cyan{
+        animation: cyan-spin 20s linear infinite;
+    }
+    .compass-ring > span {
+        position:absolute;
+        z-index: 5;
+
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 9px;
+        line-height: 1;
         color: var(--cyan);
     }
 
-    .north {
+   .compass-ring> .north {
         top: 3px;
         left: 50%;
         transform: translateX(-50%);
         color: var(--yellow);
+        
     }
 
-    .south {
+    .compass-ring> .south {
         bottom: 3px;
         left: 50%;
         transform: translateX(-50%);
     }
 
-    .east {
+    .compass-ring> .east {
         right: 4px;
         top: 50%;
         transform: translateY(-50%);
     }
-    .west {
+    .compass-ring> .west {
         left: 4px;
         top: 50%;
         transform: translateY(-50%);
     }
 
-    .rose-center{
-        tramsform-origin: center;
-        transform-box:view-box;
-        animation: rose-spin 30s linear infinite;
-    }
+    
 
-    @keyframes rose-spin {
+    @keyframes gold-spin {
         from{
             transform: rotate(0deg);
 
@@ -260,9 +270,20 @@ stroke-width:2;}
             transform: rotate(360deg);
         }
     }
+    @keyframes cyan-spin {
+        from{
+            transform: rotate(0deg);
+
+        }
+
+        to{
+            transform: rotate(-360deg);
+        }
+    }
     @media(prefers-reduced-motion: reduce)
     {
-        .rose-rotor{
+        .rose-gold,
+        .rose--cyan{
             animation:none;
         }
     }
