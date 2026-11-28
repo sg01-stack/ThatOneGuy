@@ -362,3 +362,57 @@ z-index: 2;
     z-index: 1;
 }
 
+
+#bro-orb {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    border: 1px solid rgba(12, 229, 204 , 0.6);
+    border-radius:50%;
+    background: #0b0c12;
+    display: grid;
+    place-items:center;
+
+    z-index: 10;
+
+    box-shadow: 0 0 21 px rgba(12, 229, 204, 0.24),
+    0 0 47 px rgba(12, 229, 204, 0.11);
+    transition: opacity 300ms ease,
+    box-shadow 300ms ease;
+
+}
+
+.orb-core{
+    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 50;
+    background: radial-gradient(circle at 35% 30%,
+    #eafff8 0%  #0ce5cc 20% #087a86 55%, #f3d85e 85%, #0ce5cc 100%);
+    filter: blur(1px);
+    animation: orb-breathe 3s ease-in-out infinite;
+}
+
+@keyframes orb-breathe {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.75;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+    
+#bro-orb:hover{box-shadow: 0 0 30px rgba(12, 229, 204 , 0.53),
+    0 0 65 px rgba(243, 216, 94, 0.18);
+
+}
+
+body.chat-open #bro-orb {
+    opacity: 0;
+    pointer-events: none;
+}

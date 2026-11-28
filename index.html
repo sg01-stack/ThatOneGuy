@@ -109,21 +109,37 @@
 
         </main>
         <section id="chat-screen" class="screen" hidden>
-            <button id="back-button" type="button">
-                ←Back
-            </button>
+   <div class="chat-panel">
+<header class="chat-header">
+<h2>TalktoBro<span>.</span></h2>
+<p>yk shi is serious when bros gonna talk to you "personally"</p>
+</div>
+
+
+<button id="back-button" type="button" aria-label="close chat">
+               
+            </button> 
+        </header>
             <div id="chat-messages" aria-live="polite">
-                <h2>Hey Bro</h2>
-                <p>How's it going t'day?</p>
+                <div class="message-bro-message"
+                Hey Bro, Hows it going tday?
             </div>
+            </div>
+
             <form id="chat-form">
-                <input id="chat-input" type="text" placeholder="Talk to Bro..." aria-label="your message "
+                <input id="chat-input" type="text" placeholder="Talk to Bro..."  aria-label="your message "
+
                     autocomplete="off" required>
-                <button type="submit">Send</button>
+                <button type="submit">➔</button>
 
             </form>
 
         </section>
+
+        <button id="bro-orb"
+        type="button"
+        aria-label="Open bros chat">
+    <span class="orb-core"></span></button>
     </div>
 </body>
 
