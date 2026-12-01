@@ -223,8 +223,19 @@ function drawIntersections(positions) {
         
     }
 }
-
+let lastFrame =0;
+    const frameInterval = 1000/30;
 function animate(timestamp) {
+
+    
+    requestAnimationFrame(animate);
+    if(document.body.classList.contains("chat-open")) 
+        return;
+    
+    if(timestamp - lastFrame < frameInterval) 
+        return;
+    lastFrame = timestamp;
+    
     const time = timestamp * 0.00024
 
     ctx.clearRect(0,0,width,height);
@@ -232,7 +243,7 @@ function animate(timestamp) {
     const positions = moveNodes(time); drawWeb(positions, time);
     drawIntersections(positions);
     drawMicroFilaments(positions,time);
-    requestAnimationFrame(animate);
+   
 
 }
 

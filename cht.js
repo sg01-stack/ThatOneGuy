@@ -1,6 +1,6 @@
-const orb = document.getAnimations.getElementId("bro-orb");
-const chatPanel =document.getElementById(".chat-panel");
-const chatScreen = document.querySelector("chat-screem");
+const orb = document.getElementById("bro-orb");
+const chatPanel =document.querySelector(".chat-panel");
+const chatScreen = document.getElementById("chat-screen");
 const startButton= document.getElementById("start-button");
 const backButton= document.getElementById("back-button");
 const chatForm= document.getElementById("chat-form");
@@ -17,7 +17,7 @@ function morphChat(opening) {
         return;
 
     transitioning=true;
-    const orbReact = orb.getBoundingClientRect();
+    const orbRect = orb.getBoundingClientRect();
     if(opening)
         chatScreen.hidden = false;
 
@@ -31,18 +31,22 @@ function morphChat(opening) {
     const scaleX=orbRect.width/panelRect.width;
     const scaleY = orbRect.height/panelRect.height;
     const small = {
-        transform: `translate(${offsetX}px,${scaleY})`, borderRadius: "999px",
-        opacity:0.85
+        transform: `translate(${offsetX}px,${offsetY}px) scale(${scaleX}, ${scaleY})`,
+        borderRadius: "999px",
+        opacity:0.83
+    };
+    const large = {
+        transform: "translate(0,0) scale(1,1)",
+        borderRadius: "24px",
+        opacity: 1
     };
     if(opening){
         document.body.classList.add("chat-open");
         chatScreen.classList.add("is-visible");
        }
-        else
-            chatScreen.classList.remove("is-visible");
         
         const animation = chatPanel.animate(opening?[small,large]:[large,small],
-            {duration: reducedMotion.matches ? 0:650, easing: "cubic-beizer(0.22,1,0.36, 1)",
+            {duration: reducedMotion.matches ? 0:650, easing:"cubic-bezier(0.22,1,0.36, 1)",
                 fill: "forwards"
             }
         );
@@ -52,17 +56,17 @@ function morphChat(opening) {
             transitioning = false;
             if(opening) 
                 chatInput.focus();
-            else { chatScreen.hidden=true;
-            document.body.classList.remove("chat-op en");
+            else { chatScreen.classList.remove("is-visible");chatScreen.hidden=true;
+            document.body.classList.remove("chat-open");
             orb.focus();
 }
 
         });
     }
 
-    orb.addEventListener("click ",()=>{morphChat(true);});
+    orb.addEventListener("click",()=>{morphChat(true);});
 
-startButtom.addEventListener("click",()=>{morphChat(true);});
+startButton.addEventListener("click",()=>{morphChat(true);});
 
 
     backButton.addEventListener("click",()=>{morphChat(false);});
@@ -74,15 +78,15 @@ startButtom.addEventListener("click",()=>{morphChat(true);});
 
     function addMessage(text, className) {
         const message = document.createElement("div");
-        message.classList.add("chat-message", className);
+        message.classList.add("message", className);
         message.textContent = text;
         chatMessages.appendChild(message);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
     }
 
-    charForm.addEventListener("submit",(e)=>{
-        event.preventDefault();
+    chatForm.addEventListener("submit",(e)=>{
+        e.preventDefault();
         const text = chatInput.value.trim();
         if(!text) 
             return;
