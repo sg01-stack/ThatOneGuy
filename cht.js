@@ -95,3 +95,28 @@ chatInput.value="";
 addMessage("Hey man , i can see yo mesgs now" + " " + "connect the ai first to speak dumbahh" + " ",
     "bro-message");
    } ) ;
+
+
+
+
+
+   const taskCards = document.querySelectorAll(".task-card");
+   let tasks = JSON.parse(localStorage.getItem("broTasks") || "[]");
+
+   function renderTasks() {
+    taskCards.forEach((card, index) => {
+        const task = tasks[index];   
+    card.querySelector("h3").textContent = task? task.title: "None";
+     card.querySelector("p").textContent = task? task.details: "No task assigned";
+      card.querySelector(".task-status").textContent = task? task.status: "Empty";
+      card.classList.toggle("urgent", task?.status === "urgent");
+    
+});
+   }
+
+   function saveTasks(newTasks) {
+    tasks = newTasks.slice(0,4);
+    localStorage.setItem("broTasks", JSON.stringify(tasks));
+    renderTasks();
+   }
+   renderTasks();
