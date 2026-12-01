@@ -85,16 +85,37 @@ startButton.addEventListener("click",()=>{morphChat(true);});
 
     }
 
-    chatForm.addEventListener("submit",(e)=>{
+    chatForm.addEventListener("submit",async(e)=>{
         e.preventDefault();
         const text = chatInput.value.trim();
         if(!text) 
             return;
 addMessage(text, "user-message");
 chatInput.value="";
-addMessage("Hey man , i can see yo mesgs now" + " " + "connect the ai first to speak dumbahh" + " ",
-    "bro-message");
-   } ) ;
+try {
+    const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"},
+        body: JSON.stringify({ message: text })
+    });
+
+    const data = await response.json();
+    if(!response.ok) 
+       throw new Error(data.error || "Bro shi went wrong");
+    
+        addMessage(data.reply, "bro-message");
+
+}
+catch (error) {
+    console.error(error);
+    addMessage("Bro shi went wrong, mind repeating?", "bro-message");
+}
+    
+    }) ;
+
+
+   
 
 
 
