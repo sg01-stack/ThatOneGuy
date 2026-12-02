@@ -84,6 +84,7 @@ startButton.addEventListener("click",()=>{morphChat(true);});
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
     }
+let chatHistory = [];
 
     chatForm.addEventListener("submit",async(e)=>{
         e.preventDefault();
@@ -92,12 +93,13 @@ startButton.addEventListener("click",()=>{morphChat(true);});
             return;
 addMessage(text, "user-message");
 chatInput.value="";
+chatHistory.push({ role: "user", content: text });
 try {
     const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"},
-        body: JSON.stringify({ message: text })
+        body: JSON.stringify({ message: text, history: chatHistory.slice(-9,-1), tasks: tasks  })
     });
 
     const data = await response.json();
@@ -105,6 +107,10 @@ try {
        throw new Error(data.error || "Bro shi went wrong");
     
         addMessage(data.reply, "bro-message");
+        if(Array.isArray(data.tasks)) {
+            saveTasks(data.tasks);
+        }
+        chatHistory.push({ role: "assistant", content: data.reply });
 
 }
 catch (error) {
