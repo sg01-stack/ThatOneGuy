@@ -1,5 +1,5 @@
  # **ThatOneBro.**
- [Visit site:]((https://that-one-guy.vercel.app/))
+ [Visit site:](https://that-one-guy.vercel.app/)
 
 Ever procrastinated even though you had an exam?Ever wished you didnt have to pay for a mentor who would keep checks on you?
 well with that thought i built ThatOneBro...
