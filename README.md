@@ -45,7 +45,7 @@ OPENROUTER_API_KEY=yourapihere
 
 *start the server*
 ``` bash
-node sv.mjs
+node server.mjs
 ```
 
 then open the application.
