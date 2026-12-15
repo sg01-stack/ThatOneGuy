@@ -10,7 +10,7 @@ const client = new OpenAI({
 });
 app.use(express.json({ limit: "32kb" }));
 
-const root =process.cwd();
+const root =path.join(process.cwd(), "public");
 app.get("/", (req, res) => {
     res.sendFile(path.join(root, "index.html"));
 });
@@ -200,4 +200,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`ThatOneBros sv is running on port ${PORT}`);
 });
+export default app;
 
