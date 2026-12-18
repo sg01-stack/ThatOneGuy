@@ -5,7 +5,7 @@ import path from "node:path";
 
 const app = express();
 const client = new OpenAI({
-    apiKey: process.env.OPENROUTER_API_KEY,
+    apiKey: process.env.thatonebro_key,
     baseURL: "https://openrouter.ai/api/v1"
 });
 app.use(express.json({ limit: "32kb" }));
